@@ -289,9 +289,43 @@ header {
 }
 .footer-sec .social-links {
   margin-right: 36px;
+  position: relative;
+}
+.social-links::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 100px;
+  left: -15px;
+  bottom: -35px;
+}
+.social-links:first-child::after {
+  background-color: #1877f2;
+}
+.social-links:nth-child(2)::after {
+  background-color: #004182;
+  left: -12px;
+}
+.social-links:last-child::after {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  left: -12px;
+}
+.social-links:hover::after {
+  width: 40px;
+  height: 40px;
+  transform: translatey(-24px);
+  transition: 0.2s linear;
 }
 .social-links:hover svg path {
-  fill: var(--text-blur-grey);
+  fill: var(--text-white);
+  transition: 0.1s linear;
 }
 .footer-links > a {
   position: relative;
